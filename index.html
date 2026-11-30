@@ -270,7 +270,7 @@ ht.addEventListener('click',openCV);
 // Startbilder: wechseln alle 4,5 s (davon 1,4 s Warp-Fade); mit der Maus darüber je nach x-Position sofort (nicht klickbar)
 (function(){
   // Startbilder nach Aufnahmedatum, älteste zuerst (Maus: links alt, rechts neu) (v = Video, stumme Endlosschleife; Standbild als Poster für Fade und Daumenkino)
-  var ITEMS=['17','18','v15','12','11','10','09','08','07','06','05','04','03','02','01','v16','v14','v13']; // 06/22 Beton · 07/22 Skatepark · 01/24 Gebäude · 03/24 … 06/24 Fotos · 10/24 Kran · 03/25 Nebel, Rauch
+  var ITEMS=['17','18','22','v15','12','11','20','10','09','08','07','06','05','19','21','04','03','02','01','v16','v14','v13']; // nach Datum (06/22 Beton … 03/25 Rauch), Herbstbilder 19–22 bewusst zufällig eingestreut
   var N=ITEMS.length,cur=0,hovering=false,L=[],VID={},hw=hg.parentNode,h2=hw.querySelector('.hg2'),ft=null;
   ITEMS.forEach(function(nm,i){var u='assets/start/'+nm+'.jpg';L.push(u);(new Image()).src=u;
     if(nm.charAt(0)==='v'){var v=document.createElement('video');v.className='hgv';v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.src='assets/start/'+nm+'.mp4';hw.appendChild(v);VID[i]=v;}});
@@ -280,7 +280,11 @@ ht.addEventListener('click',openCV);
   function show(k){k=(k+N)%N;if(k===cur)return;endFade();setCur(k);}
   function fadeTo(k){k=(k+N)%N;endFade();h2.src=L[k];void hw.offsetWidth;hw.classList.add('wf');
     ft=setTimeout(function(){setCur(k);var im=new Image();im.onload=im.onerror=function(){requestAnimationFrame(endFade);};im.src=L[k];ft=null;},1400);}
-  setInterval(function(){if(!hovering&&!document.hidden)fadeTo(cur+1);},4500);
+  // automatischer Wechsel in zufälliger Reihenfolge (jedes Bild einmal pro Runde, keine direkte Wiederholung); Daumenkino bleibt in der Abfolge
+  var bag=[];
+  function nextRand(){if(!bag.length){for(var i=0;i<N;i++)if(i!==cur)bag.push(i);for(var j=bag.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1)),t=bag[j];bag[j]=bag[r];bag[r]=t;}}
+    var k=bag.pop();return k===cur?nextRand():k;}
+  setInterval(function(){if(!hovering&&!document.hidden)fadeTo(nextRand());},4500);
   hg.addEventListener('mousemove',function(e){hovering=true;var r=hgW.getBoundingClientRect();show(Math.min(N-1,Math.max(0,Math.floor((e.clientX-r.left)/r.width*N))));});
   hg.addEventListener('mouseleave',function(){hovering=false;});
 })();
