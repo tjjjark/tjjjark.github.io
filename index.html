@@ -67,7 +67,7 @@ h1{font-family:"Suisse Works",Newsreader,Georgia,"Times New Roman",serif;font-we
 .cap{width:min(92vw,820px);margin-left:50%;transform:translateX(-50%);text-align:center}
 .proj.end{height:70vh}
 .ht{position:fixed;left:0;top:0;z-index:8;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:max-content;white-space:nowrap;color:#fff;mix-blend-mode:difference;cursor:pointer;will-change:transform}
-.ht b,.ht span{display:block;will-change:transform}
+.ht>b,.ht>.hs{display:block;will-change:transform}
 .top{display:none !important}
 .sb,.sc{position:fixed;left:0;top:0;z-index:8;pointer-events:none;opacity:0;will-change:transform,opacity}
 .sb{color:#fff;mix-blend-mode:difference;font:400 11px/1 "Suisse Mono","JetBrains Mono",ui-monospace,monospace;width:1px;height:1px}
@@ -79,7 +79,12 @@ h1{font-family:"Suisse Works",Newsreader,Georgia,"Times New Roman",serif;font-we
 .sc b{position:absolute;left:5px;top:0;width:1px;height:1px}
 #fly{position:fixed;left:0;top:0;z-index:8;width:60px;height:60px;pointer-events:none;transform-origin:30px 30px;will-change:transform}
 .ht b{font-weight:700;font-size:clamp(20px,2.6vw,38px);letter-spacing:-.04em;line-height:1}
-.ht span{font-weight:400;font-size:clamp(13px,1.3vw,18px);letter-spacing:-.02em}
+.ht>.hs{font-weight:400;font-size:clamp(13px,1.3vw,18px);letter-spacing:-.02em}
+/* Intro-Satz: helle Wörter (Suisse Light) klappen beim Scrollen weg, übrig bleibt "architecture (n), design (n), discourse (n)" */
+.ht>.hs{white-space:normal;max-width:min(30em,84vw);line-height:1.3;text-align:center;text-wrap:balance}.ht .lw[data-act]{white-space:nowrap}
+.ht .lw{font-weight:300;color:rgb(118,118,118)} /* wirkt durch mix-blend-mode:difference auf Weiss wie #898989 */
+.ht .sep{font-weight:300}.ht .sep{white-space:pre}
+.ht .cf{white-space:nowrap;font-weight:500}
 #enter{display:block;padding:10px 40px;line-height:0;-webkit-tap-highlight-color:transparent}
 #mo{display:block;overflow:visible}
 .cvo{position:fixed;inset:0;z-index:9;overflow-y:auto;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);opacity:0;pointer-events:none;transition:opacity .4s}
@@ -121,7 +126,7 @@ h1{font-family:"Suisse Works",Newsreader,Georgia,"Times New Roman",serif;font-we
 .cf{font-style:normal;transition:opacity .25s;text-underline-offset:3px;text-decoration-thickness:1px}
 .cx{font-style:normal;display:none}.cf.on .cx{display:inline}
 .proj .scroller{transition:opacity .4s,filter .4s}.proj.dim .scroller{opacity:.18;filter:grayscale(1)}
-.ht.flt .cf{opacity:.4}.ht.flt .cf.on{opacity:1;text-decoration:underline}
+.ht.flt .cf.on{opacity:1;text-decoration:underline}
 @media (hover:hover){.cf:hover{opacity:1;text-decoration:underline}}
 .proj{transition:opacity .3s}body.fo .proj{opacity:0}
 .sc i.x{transition:transform .25s,opacity .25s}
@@ -129,7 +134,7 @@ h1{font-family:"Suisse Works",Newsreader,Georgia,"Times New Roman",serif;font-we
 <nav class="top"><span>tjark j. schade</span><span>architecture * design * discourse</span></nav>
 <div class="sb" id="sb"><span class="sbl" id="sbl"></span></div>
 <div class="sc" id="sc"></div>
-<div class="ht" id="ht"><b>tjark j. schade</b><span><i class="cf" data-c="a">architecture<em class="cx"> ×</em></i>, <i class="cf" data-c="d">design<em class="cx"> ×</em></i>, <i class="cf" data-c="r">discourse<em class="cx"> ×</em></i></span></div>
+<div class="ht" id="ht"><b>tjark j. schade</b><span class="hs"><span class="lw">discovering and practicing </span><i class="cf" data-c="a">architecture <span class="cn"></span><em class="cx"> ×</em><span class="lw"> </span></i><span class="sep"></span><span class="lw">both itself and through the perspective of </span><i class="cf" data-c="d">design <span class="cn"></span><em class="cx"> ×</em><span class="lw"> </span></i><span class="sep"></span><span class="lw">and </span><i class="cf" data-c="r">discourse <span class="cn"></span><em class="cx"> ×</em></i><span class="lw">. </span><span class="lw" data-act="look">have a look</span><span class="lw"> or </span><span class="lw" data-act="contact">get in contact.</span></span></div>
 <section class="hero" id="hero"><div class="hgw"><img class="hg" draggable="false" alt=""><img class="hg2" draggable="false" alt=""></div><a id="enter" href="#p1" aria-label="scroll"><span id="ph" style="display:block;width:60px;height:60px"></span></a></section>
 <div id="fly"><svg id="mo" viewBox="-30 -30 60 60" width="60" height="60" aria-hidden="true"><g id="mog" fill="none" stroke-linecap="round" stroke-linejoin="round"><line/><line/><line/></g></svg></div>
 <section class="proj" id="p1" data-cat="a r" style="--r:0.751"><div class="scroller"><div class="strip"><article class="it first fade"><img class="pic cover" draggable="false" data-n="1" alt="how to care about a house" src="assets/htcah/41-booklet-cover-on-concrete.jpg"><div class="cap"><h2>how to care about a house</h2><p class="meta">2025—2026<br>TU Delft Master Thesis, ExploreLab<br>Prof. Dr. Georg Vrachliotis, Rufus van den Ban<br>Berlin, Germany</p><p class="desc">is an investigation into the constraints, economies and stakeholders outside of the established architectural principal-agent relationship. Housing being a key political issue, concerns all levels of civil society and requires engagement across disciplines. Understanding the German Gründerzeit era and the urban built environment on a systemic level both legislative and materially, creates a framework for repairing economies of scale.</p></div></article><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="1"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="2"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="3"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="4"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="5"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="6"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="7"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="8"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="9"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="10"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="11"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="12"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="13"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="14"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="15"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="16"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="17"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="18"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="19"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="20"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="21"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="22"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="23"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="24"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="25"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="26"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="27"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="28"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="29"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="30"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="31"><img class="pic more fade" draggable="false" alt="" loading="lazy" data-n="1" data-k="32"></div></div><span class="hint">→</span></section>
@@ -166,7 +171,7 @@ var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'
 var W=innerWidth,H=innerHeight;
 addEventListener('resize',function(){W=innerWidth;H=innerHeight;});
 var hero=document.getElementById('hero'),hg=hero.querySelector('.hg'),hgW=hg.parentNode,lb=document.getElementById('lb'),lbin=document.getElementById('lbin');
-var ht=document.getElementById('ht'),htb=ht.querySelector('b'),hts=ht.querySelector('span'),dotsEl=document.getElementById('dots'),nav=document.querySelector('.top'),cvo=document.getElementById('cvo'),cvp=document.getElementById('cvp');
+var ht=document.getElementById('ht'),htb=ht.querySelector('b'),hts=ht.querySelector('.hs'),LW=[].slice.call(ht.querySelectorAll('.lw')),SEP=[].slice.call(ht.querySelectorAll('.sep')),lastK=-1,DEL=[],DT=0,dotsEl=document.getElementById('dots'),nav=document.querySelector('.top'),cvo=document.getElementById('cvo'),cvp=document.getElementById('cvp');
 var sb=document.getElementById('sb'),sc=document.getElementById('sc'),sbl=document.getElementById('sbl'),sbCur=-1,sbTimer=0,fly=document.getElementById('fly'),ph=document.getElementById('ph'),rowN=0,rowDots=[],rowStep=0,rowFi=-1,sbTh=0,nodes=[],rowEl=null,mk=null;
 var projs=[].slice.call(document.querySelectorAll('.proj')),VP=projs.slice(),VD=DATES.slice(),OI=DATES.map(function(d,i){return i;}),flt=null,hov=null,fades=[].slice.call(document.querySelectorAll('.fade')),scrollers=[].slice.call(document.querySelectorAll('.scroller'));
 function kind(s){return /vertical/.test(s)?'v':/square/.test(s)?'sq':'';}
@@ -182,14 +187,28 @@ function hexc(h){return[parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),pa
 function mixa(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
 function mixc(a,b,t){var c=mixa(a,b,t);return 'rgb('+Math.round(c[0])+','+Math.round(c[1])+','+Math.round(c[2])+')';}
 function box(r,o,list){if(o>.12&&r.right>0&&r.left<W&&r.bottom>0&&r.top<H)list.push({l:r.left,t:r.top,r:r.right,b:r.bottom});}
+// Intro-Satz tippt sich beim Scrollen Buchstabe für Buchstabe zurück (vom Satzende rückwärts, die fetten Kategorien bleiben stehen),
+// danach werden die Kommas zwischen den Kategorien werden eingetippt
+function measure(){lastK=-1;}
+function collapse(k){var n=Math.round(sm(0,.85,k)*DT);
+  for(var i=DEL.length-1;i>=0;i--){var e=DEL[i],t=e._t,c=Math.min(n,t.length);n-=c;var v=t.slice(0,t.length-c);if(e.textContent!==v)e.textContent=v;}
+  var kh=sm(.85,1,k);
+  var sv=', '.slice(0,Math.round(kh*2));SEP.forEach(function(e){if(e.textContent!==sv)e.textContent=sv;});}
+(function(){
+  ['a','d','r'].forEach(function(c){var n=projs.filter(function(p){return has(p,c);}).length;ht.querySelector('.cf[data-c="'+c+'"] .cn').textContent='('+n+')';});
+  DEL=LW;DEL.forEach(function(e){e._t=e.textContent;DT+=e._t.length;});
+  measure();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);addEventListener('resize',measure);
+  LW.forEach(function(e){if(e.dataset.act==='look')e.addEventListener('click',function(ev){ev.stopPropagation();document.getElementById('enter').click();});});
+})();
 function tick(){
   var y=scrollY,obs=[];
   var ho=1-sm(H*.1,H*.7,y);hero.style.opacity=ho;
+  var k=sm(0,H*.4,y);if(k!==lastK){lastK=k;collapse(k);} // Intro-Satz einklappen
   var hw=ht.offsetWidth,hh=ht.offsetHeight,pp=sm(0,H*.7,y),gTop=hgW.getBoundingClientRect().top+y;
   var sx=(W-hw)/2,sy=gTop-hh-16,ex=24,ey=sy;
   ht.style.transform='translate3d('+(sx+(ex-sx)*pp)+'px,'+(sy+(ey-sy)*pp)+'px,0)';
-  htb.style.transform='translateX('+((hw-htb.offsetWidth)/2*(1-pp))+'px)';
-  hts.style.transform='translateX('+((hw-hts.offsetWidth)/2*(1-pp))+'px)';nav.style.opacity=sm(H*.5,H*.9,y);
+  [htb,hts].forEach(function(e){e.style.transform='translateX('+((hw-e.offsetWidth)/2*(1-pp))+'px)';}); // zentriert, beim Andocken linksbündig
+nav.style.opacity=sm(H*.5,H*.9,y);
   var sbo=sm(H*.5,H*.9,y),sbY=sy+hh+22;
   sb.style.opacity=sbo;sc.style.opacity=sbo*(hov||flt?1:.4);sb.style.transform=sc.style.transform='translate3d('+ex+'px,'+sbY+'px,0)';
   var cvOn=cvo.classList.contains('on');dotsEl.style.opacity=lb.classList.contains('on')?0:1;
