@@ -63,11 +63,11 @@ h1{font-family:"Suisse Works",Newsreader,Georgia,"Times New Roman",serif;font-we
 .lbin img{width:min(100%,calc(86vh*var(--ar,1.41)));align-self:center;display:block;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .lbin img.in{opacity:1;transform:none}
 /* Projektansicht: alle Bilder eines Projekts als Index-Raster (Zelle mit Zähler "n / N", Bild eingepasst) */
-/* Projektansicht-Hintergrund: warmes Weiss (#FFFAEF) zu wärmerem Insta-Grün (#1EF258) mit weichem Übergang (Sinus-Easing über 2 Bildschirmhöhen), dazu feine Körnung */
+/* Projektansicht-Hintergrund: warmes Weiss (#FFFAEF) zu wärmerem Insta-Grün (#1EF258) mit weichem Übergang (Sinus-Easing über 2 Bildschirmhöhen) */
 .lb{background:linear-gradient(180deg,color-mix(in srgb,#1EF258 0.0%,#FFFAEF) 0.00%,color-mix(in srgb,#1EF258 1.0%,#FFFAEF) 6.25%,color-mix(in srgb,#1EF258 3.8%,#FFFAEF) 12.50%,color-mix(in srgb,#1EF258 8.4%,#FFFAEF) 18.75%,color-mix(in srgb,#1EF258 14.6%,#FFFAEF) 25.00%,color-mix(in srgb,#1EF258 22.2%,#FFFAEF) 31.25%,color-mix(in srgb,#1EF258 30.9%,#FFFAEF) 37.50%,color-mix(in srgb,#1EF258 40.2%,#FFFAEF) 43.75%,color-mix(in srgb,#1EF258 50.0%,#FFFAEF) 50.00%,color-mix(in srgb,#1EF258 59.8%,#FFFAEF) 56.25%,color-mix(in srgb,#1EF258 69.1%,#FFFAEF) 62.50%,color-mix(in srgb,#1EF258 77.8%,#FFFAEF) 68.75%,color-mix(in srgb,#1EF258 85.4%,#FFFAEF) 75.00%,color-mix(in srgb,#1EF258 91.6%,#FFFAEF) 81.25%,color-mix(in srgb,#1EF258 96.2%,#FFFAEF) 87.50%,color-mix(in srgb,#1EF258 99.0%,#FFFAEF) 93.75%,color-mix(in srgb,#1EF258 100.0%,#FFFAEF) 100.00%) 0 0/100% 200vh no-repeat local,#1EF258}
-.lb::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-.pvh{color:#fff;mix-blend-mode:difference}.pvh .meta{color:#aaa} /* Text als Negativ des Untergrunds */
+.pvh{color:#111}.pvh .meta{color:#555}
+@media (hover:hover) and (pointer:fine){.pvh{color:#fff;mix-blend-mode:difference}.pvh .meta{color:#aaa}} /* Text als Negativ des Untergrunds (nur Desktop; iOS rendert das Blending unzuverlässig) */
 .lbin.pv{max-width:min(1500px,96vw);gap:0;padding-top:clamp(56px,6vw,84px)}
 .pvh{text-align:center;margin:0 0 clamp(22px,3.4vw,44px)}
 .pvh h2{font-weight:500;letter-spacing:-.04em;font-size:clamp(26px,3.4vw,46px);line-height:1;margin:0 0 14px}
@@ -83,7 +83,8 @@ h1{font-family:"Suisse Works",Newsreader,Georgia,"Times New Roman",serif;font-we
 .zv{position:fixed;inset:0;z-index:10;background:linear-gradient(180deg,#02F567 0%,#fff 55%);display:none;align-items:center;justify-content:center;cursor:zoom-out}
 .zv.on{display:flex}.zv img{max-width:94vw;max-height:88vh;object-fit:contain}
 .zv b{display:none;position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font:400 11.5px "Suisse Mono","JetBrains Mono",ui-monospace,monospace}
-#lbx{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:18px;z-index:9;background:none;border:0;font:500 12px Inter,sans-serif;color:#fff;mix-blend-mode:difference;padding:4px}
+#lbx{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:18px;z-index:9;background:none;border:0;font:500 12px Inter,sans-serif;color:#111;padding:4px}
+@media (hover:hover) and (pointer:fine){#lbx{color:#fff;mix-blend-mode:difference}}
 
 .cap{width:min(92vw,820px);margin-left:50%;transform:translateX(-50%);text-align:center}
 .proj.end{height:70vh}
